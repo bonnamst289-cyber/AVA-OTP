@@ -1,0 +1,47 @@
+{
+  "name": "ava-otp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AVA OTP — Universal OTP verification, bulk calling and AI chatbot API SaaS platform by AVA IT.",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @ava-otp/web",
+    "dev:worker": "npm run dev -w @ava-otp/worker",
+    "build": "npm run typecheck -w @ava-otp/core && npm run build -w @ava-otp/web && npm run typecheck -w @ava-otp/worker",
+    "start": "npm run start -w @ava-otp/web",
+    "start:worker": "npm run start -w @ava-otp/worker",
+    "typecheck": "npm run typecheck -w @ava-otp/core && npm run typecheck -w @ava-otp/web && npm run typecheck -w @ava-otp/worker",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "test:watch": "vitest",
+    "db:migrate": "tsx packages/core/scripts/migrate.ts",
+    "db:seed": "tsx packages/core/scripts/seed.ts",
+    "db:packages": "tsx packages/core/scripts/configure-packages.ts",
+    "db:setup": "tsx packages/core/scripts/migrate.ts && tsx packages/core/scripts/seed.ts",
+    "admin:bootstrap": "tsx packages/core/scripts/bootstrap-admin.ts",
+    "worker:once": "npm run once -w @ava-otp/worker",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "globals": "^16.5.0",
+    "mysql-memory-server": "^1.18.0",
+    "tsx": "^4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^5.1.2"
+  }
+}
