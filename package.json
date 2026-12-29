@@ -30,7 +30,8 @@
     "db:setup": "tsx packages/core/scripts/migrate.ts && tsx packages/core/scripts/seed.ts",
     "admin:bootstrap": "tsx packages/core/scripts/bootstrap-admin.ts",
     "worker:once": "npm run once -w @ava-otp/worker",
-    "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "vercel:setup": "node scripts/vercel-setup.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
