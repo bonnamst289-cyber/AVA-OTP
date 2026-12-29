@@ -26,10 +26,11 @@ Intended production targets:
 ## 2. Vercel Deployment (Frontend + API)
 
 1. Import the repository `https://github.com/bonnamst289-cyber/AVA-OTP` into Vercel.
-2. Set the **Root Directory** to `apps/web` (or configure monorepo install/build commands from repo root):
+2. Keep the **Root Directory** at the repository root. The root `vercel.json` sets the monorepo commands for `apps/web`:
+   - Framework: Next.js
    - Install Command: `npm install`
    - Build Command: `npm run build -w @ava-otp/web`
-   - Output Directory: `.next`
+   - Output Directory: `apps/web/.next`
 3. Configure **Environment Variables** in Vercel (copy keys from `.env.example`):
    - `APP_URL=https://otp.avahost.casa`
    - `APP_ENV=production`
